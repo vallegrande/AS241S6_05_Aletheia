@@ -7,13 +7,14 @@
    * También atiende #verificar?hash=… cuando el visitante llega por QR o
    * por un enlace compartido: baja hasta la sección y verifica al entrar.
    */
-  import { verifyHash } from '../api/client'
+  import { verifyHash, warmApi } from '../api/client'
   import { getTxUrl } from '../web3/chains'
   import Icon from './Icon.svelte'
   import { onMount } from 'svelte'
 
   let hashInput = $state('')
   let loading = $state(false)
+  let slow = $state(false)
   let error = $state('')
   let result = $state(null) // VerifyResult | null
   let searched = $state(false)
@@ -27,14 +28,20 @@
 
   async function search(h) {
     loading = true
+    slow = false
     error = ''
     result = null
     searched = true
+    // La API puede tardar en despertar: a partir de unos segundos conviene
+    // decir que sigue trabajando en vez de dejar la tarjeta muda.
+    const slowTimer = setTimeout(() => { if (loading) slow = true }, 4000)
     try {
       result = await verifyHash(h)
     } catch (err) {
       error = err.message || 'No se pudo verificar la huella'
     } finally {
+      clearTimeout(slowTimer)
+      slow = false
       loading = false
     }
   }
@@ -52,6 +59,7 @@
 
   // Enlace compartido o QR: entra directo a la sección ya verificando.
   onMount(() => {
+    warmApi()
     readHashFromUrl()
     // Un enlace puede llegar con la página ya abierta (p. ej. se pega el
     // enlace con la landing cargada): se atiende también el cambio de hash.
@@ -101,7 +109,9 @@
   </form>
 
   {#if loading}
-    <p class="vc-status" role="status">Consultando registro…</p>
+    <p class="vc-status" role="status">
+      {slow ? 'Sigue consultando el registro, puede tardar unos segundos…' : 'Consultando registro…'}
+    </p>
   {:else if error}
     <p class="vc-status is-error" role="alert">{error}</p>
   {:else if searched && result}

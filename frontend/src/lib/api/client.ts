@@ -1,7 +1,19 @@
 /** client.ts — Cliente HTTP para la API de Aletheia (Express + Postgres). */
 import { getIdToken } from '../stores/auth'
 
-const BASE = import.meta.env.VITE_API_BASE ?? '/api'
+/**
+ * Base de la API.
+ *
+ * En desarrollo se usa `/api` y el proxy de Vite apunta al backend local.
+ * En producción el sitio es estático (`aletheia-sandy.vercel.app`) y la API
+ * vive en otro host: una base relativa como `/api` apunta al propio dominio
+ * del sitio y devuelve 404. Por eso, fuera de desarrollo, una base relativa
+ * se sustituye por la dirección real del servicio.
+ */
+const API_HOST = 'https://aletheia-api-v1.onrender.com/api'
+const CONFIGURED = import.meta.env.VITE_API_BASE?.trim()
+const RELATIVE = !CONFIGURED || CONFIGURED.startsWith('/')
+const BASE = import.meta.env.DEV ? CONFIGURED || '/api' : RELATIVE ? API_HOST : CONFIGURED
 
 export type Profile = {
   uid: string
@@ -405,7 +417,46 @@ export async function listTransactions(): Promise<Transaction[]> {
 
 /* ---------------- Verificación pública ---------------- */
 
+/**
+ * Despierta la API sin bloquear nada.
+ *
+ * El servicio se suspende cuando no recibe tráfico y la primera consulta
+ * puede tardar más de diez segundos. Al abrir la página se manda una petición
+ * mínima en segundo plano: mientras el visitante pega la huella, la API ya
+ * está arrancando. Si falla, no se hace nada.
+ */
+export function warmApi(): void {
+  fetch(`${BASE}/health`, { cache: 'no-store' }).catch(() => {})
+}
+
+/**
+ * Consulta pública de una huella.
+ *
+ * La API se aloja en un servicio que se duerme cuando no recibe tráfico: la
+ * primera consulta tras un rato de inactividad puede tardar más de diez
+ * segundos en despertarlo. Sin límite, el botón se quedaba en "Verificando…"
+ * para siempre cuando la API no contestaba, así que se corta a los 45 s y se
+ * avisa en lenguaje claro.
+ */
 export async function verifyHash(hash: string): Promise<VerifyResult> {
-  const res = await fetch(`${BASE}/verify/${encodeURIComponent(hash.trim())}`)
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 45_000)
+  let res: Response
+  try {
+    res = await fetch(`${BASE}/verify/${encodeURIComponent(hash.trim())}`, {
+      signal: ctrl.signal,
+    })
+  } catch {
+    // Cualquier fallo de red o de tiempo llega aquí como un error del navegador
+    // ("Failed to fetch", "AbortError"): se traduce a algo que el visitante
+    // pueda entender y accionar.
+    throw new Error(
+      ctrl.signal.aborted
+        ? 'La consulta tardó demasiado. Revisa tu conexión y vuelve a intentarlo.'
+        : 'No se pudo consultar el registro. Comprueba tu conexión y reintenta.',
+    )
+  } finally {
+    clearTimeout(timer)
+  }
   return handle<VerifyResult>(res)
 }
