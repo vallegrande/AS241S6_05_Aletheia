@@ -4,6 +4,7 @@
    *  1) Perfil  2) Primera evidencia  3) Certificar (huella SHA-256 + sello on-chain en una acción)
    * Stepper de proceso arriba; el usuario no necesita ir al dashboard.
    */
+  import { onMount } from 'svelte'
   import { fade } from 'svelte/transition'
   import { auth, linkGithubAccount, unlinkGithubAccount } from '../stores/auth'
   import { wallet, connectWallet } from '../stores/wallet'
@@ -167,6 +168,30 @@
 
   $effect.pre(() => {
     if (!nombre && user) nombre = user.displayName || nameFromEmail(user.email) || ''
+  })
+
+  /* Precarga el perfil que ya está guardado (nombre, a qué se dedica, bio y
+     enlaces). Antes solo se leía de `saveProgress`, así que al retomar el
+     asistente con un perfil ya hecho —o al entrar en #/configurar desde una
+     cuenta existente— los campos salían vacíos y el botón "Continuar"
+     quedaba bloqueado pidiendo datos que el usuario ya había escrito.
+     Si hay progreso guardado en esta sesión, ese manda: es más reciente. */
+  onMount(async () => {
+    try {
+      const p = await getProfile()
+      // El progreso guardado en esta sesión manda sobre lo que haya en la
+      // base: es lo que el usuario acaba de escribir.
+      if (!titulo) titulo = p.titulo || ''
+      if (!bio) bio = p.bio || ''
+      if (!linkGithub) linkGithub = p.links?.github || ''
+      if (!linkLinkedin) linkLinkedin = p.links?.linkedin || ''
+      if (!linkPortafolio) linkPortafolio = p.links?.portafolio || ''
+      // El nombre sí puede venir de Google, pero el perfil guardado es más
+      // específico (el usuario pudo editarlo después).
+      if (!nombre && p.nombre) nombre = p.nombre
+    } catch {
+      // sin perfil guardado (cuenta nueva) no hay nada que precargar
+    }
   })
 
   /* ---- paso 2: evidencia ---- */
