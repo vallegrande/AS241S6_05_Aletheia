@@ -550,6 +550,27 @@
   }
 }
 
+/* En un teléfono el `backdrop-filter` de la isla es lo más caro de cada
+   frame: obliga a leer y desenfocar el contenido que va pasando por
+   debajo, justo cuando el hilo principal está ocupado con el scroll.
+   Aquí la isla pasa a ser OPACA: sin vidrio no hay nada que trasluzca,
+   y un fondo sólido se pinta una vez en vez de recomponerse por frame.
+   El vidrio se queda en escritorio, donde hay GPU de sobra y el efecto
+   sí se nota. */
+@media (max-width: 640px) {
+  .bar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bar-paper, #f6f3ec);
+  }
+
+  .site-head.is-scrolled .bar,
+  .site-head.is-compact .bar {
+    background: var(--bar-paper, #f6f3ec);
+    border-color: color-mix(in srgb, var(--bar-ink, #17131f) 16%, transparent);
+  }
+}
+
 /* ---- marca ---- */
   .brand {
     display: flex;

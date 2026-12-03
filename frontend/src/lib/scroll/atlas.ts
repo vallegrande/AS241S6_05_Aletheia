@@ -112,19 +112,27 @@ export function initAtlas(root: HTMLElement) {
 
       /* ── 3 · Flotación continua ──
          Las ilustraciones respiran en reposo. Rotación siempre; subida
-         solo si el nodo no lleva data-depth (ahí el parallax ya mueve y). */
-      root.querySelectorAll<HTMLElement>('[data-float]').forEach((node, i) => {
-        const depth = Boolean(node.dataset.depth)
-        gsap.to(node, {
-          rotation: ATLAS.floatRotate,
-          y: depth ? 0 : -ATLAS.floatRise,
-          duration: ATLAS.floatDuration + (i % 3) * 0.6,
-          delay: i * ATLAS.floatStagger,
-          ease: 'sine.inOut',
-          yoyo: true,
-          repeat: -1,
+         solo si el nodo no lleva data-depth (ahí el parallax ya mueve y).
+
+         SOLO en escritorio: un `repeat: -1` mantiene vivo el ticker de
+         GSAP y compone 11 capas en cada frame para siempre. En un teléfono
+         el vaivén es de 1.6° —no se percibe— pero impide que el navegador
+         entre en reposo mientras se scrollea, justo lo que provoca los
+         tirones. El parallax (que sí informa del scroll) se queda. */
+      if (desktop.matches) {
+        root.querySelectorAll<HTMLElement>('[data-float]').forEach((node, i) => {
+          const depth = Boolean(node.dataset.depth)
+          gsap.to(node, {
+            rotation: ATLAS.floatRotate,
+            y: depth ? 0 : -ATLAS.floatRise,
+            duration: ATLAS.floatDuration + (i % 3) * 0.6,
+            delay: i * ATLAS.floatStagger,
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1,
+          })
         })
-      })
+      }
 
       /* ── 4a · Titulares: SplitText por palabras ──
          Solo los h2 marcados con data-split (contenido estático). Los h2

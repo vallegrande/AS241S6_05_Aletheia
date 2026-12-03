@@ -362,14 +362,16 @@
 </section>
 
 {#if formOpen}
-  <PanelModal title={editingId ? 'Editar evidencia' : 'Nueva evidencia'} width={640} onClose={closeForm}>
+  <PanelModal
+    title={editingId ? 'Editar evidencia' : 'Nueva evidencia'}
+    subtitle={editingId
+      ? 'Ajusta la información. La huella se regenera desde Certificados.'
+      : 'Describe qué demuestra esta evidencia. Podrás certificarla después.'}
+    width={640}
+    screen
+    onClose={closeForm}
+  >
     <form class="ev-form" onsubmit={onSubmit}>
-      <p class="ev-form-lead">
-        {editingId
-          ? 'Ajusta la información. La huella se regenera desde Certificados.'
-          : 'Describe qué demuestra esta evidencia. Podrás certificarla después.'}
-      </p>
-
       <div class="ev-grid-form">
         <FormField label="Tipo" for="ev-tipo">
           <select id="ev-tipo" bind:value={fTipo}>
@@ -401,7 +403,13 @@
       </div>
 
       <FormField label="Archivo (opcional, máx. 10 MB)" for="ev-file" help="PDF, imagen o ZIP. Se guarda de forma privada en tu cuenta.">
-        <input id="ev-file" type="file" bind:this={fFileInput} onchange={onFileChange} accept=".pdf,.png,.jpg,.jpeg,.webp,.zip,.txt,.json" />
+        <span class="ev-file-wrap">
+          <input id="ev-file" type="file" bind:this={fFileInput} onchange={onFileChange} accept=".pdf,.png,.jpg,.jpeg,.webp,.zip,.txt,.json" class="ev-file-input" />
+          <label class="ev-file-label" for="ev-file">
+            <Icon name="file" size={16} />
+            <span class="ev-file-name">{fFile ? fFile.name : 'Seleccionar archivo'}</span>
+          </label>
+        </span>
       </FormField>
 
       {#if error}
@@ -600,11 +608,16 @@
     gap: 15px;
   }
 
-  .ev-form-lead {
-    margin: 0;
-    font-size: 0.78rem;
-    line-height: 1.55;
-    color: var(--m-text-3);
+  /* El input de archivo nativo cambia de aspecto en cada navegador y en
+     móvil parte el nombre en dos líneas. En pantalla táctil se sustituye
+     por una zona que se toca entera y muestra el nombre elegido. */
+  .ev-file-label {
+    display: none;
+  }
+
+  .ev-file-wrap {
+    position: relative;
+    display: block;
   }
 
   .ev-grid-form {
@@ -625,12 +638,83 @@
       grid-template-columns: 1fr;
     }
 
+    /* pantalla de formulario: la barra de acciones queda siempre a mano
+       al pie del área desplazable, no flotando en medio del contenido */
+    .ev-form {
+      padding-bottom: 4px;
+    }
+
     .ev-form-actions {
-      flex-direction: column-reverse;
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: flex-end;
+      gap: 8px;
+      margin: 4px -16px 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(23, 19, 31, 0.1);
+      background: var(--card, #fffdf8);
+      box-shadow: 0 -12px 24px -18px rgba(23, 19, 31, 0.35);
     }
 
     .ev-form-actions .m-btn {
+      height: 46px;
+    }
+
+    /* el "volver" de la cabecera ya cancela: un solo botón primario
+       ocupa el pie, sin dos salidas que digan lo mismo */
+    .ev-form-actions .m-btn.is-ghost {
+      display: none;
+    }
+
+    .ev-form-actions .m-btn.is-primary {
+      flex: 1;
+    }
+
+    /* zona de archivo táctil: el input real cubre la caja entera (invisible)
+       para que se pueda tocar en cualquier punto; la etiqueta es el dibujo */
+    .ev-form .ev-file-input {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
       width: 100%;
+      height: 100%;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .ev-file-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px dashed rgba(91, 33, 182, 0.32);
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.035);
+      color: var(--m-violet-2, #5b21b6);
+      font-size: 0.86rem;
+      font-weight: 550;
+      cursor: pointer;
+    }
+
+    .ev-file-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--m-text-2, #4a4358);
+    }
+
+    .ev-file-wrap:focus-within .ev-file-label {
+      outline: 2px solid var(--m-violet, #7c3aed);
+      outline-offset: 2px;
     }
   }
 </style>

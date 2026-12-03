@@ -89,6 +89,18 @@
   transition: width var(--sb-dur-slow) var(--sb-ease);
 }
 
+/* En un teléfono el rail es un panel deslizante sobre el contenido: el
+   desenfoque de fondo se compone en cada frame del gesto y del scroll.
+   Sin él, el 0.8 de opacidad dejaría traslucir el texto de debajo, así
+   que el papel pasa a ser sólido. */
+@media (max-width: 900px) {
+  .dash-side {
+    --sb-rail: #fcfafd;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* capa de scroll: el contenido nunca arrastra el fondo consigo */
 .dash-scroll {
   position: relative;

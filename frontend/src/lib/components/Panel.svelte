@@ -345,13 +345,24 @@
   </div>
 
   {#if netOpen}
-    <PanelModal title="Configuración de red" onClose={() => (netOpen = false)}>
+    <PanelModal
+      title="Configuración de red"
+      subtitle="Elige la red con la que trabaja tu billetera"
+      screen
+      onClose={() => (netOpen = false)}
+    >
       <NetworkSwitcher />
     </PanelModal>
   {/if}
 
   {#if walletOpen}
-    <PanelModal title="Detalle de la billetera" width={640} onClose={() => (walletOpen = false)}>
+    <PanelModal
+      title="Detalle de la billetera"
+      subtitle="Dirección, red y estado de tu conexión"
+      width={640}
+      screen
+      onClose={() => (walletOpen = false)}
+    >
       <AuthGate>
         <WalletSection />
       </AuthGate>
@@ -359,7 +370,13 @@
   {/if}
 
   {#if profileOpen}
-    <PanelModal title="Tu perfil" width={640} onClose={() => (profileOpen = false)}>
+    <PanelModal
+      title="Tu perfil"
+      subtitle="Así te ven en tu identidad verificable"
+      width={640}
+      screen
+      onClose={() => (profileOpen = false)}
+    >
       <AuthGate>
         <ProfileForm />
       </AuthGate>

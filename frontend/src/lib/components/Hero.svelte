@@ -840,6 +840,42 @@
     }
   }
 
+  /* En un teléfono, la tarjeta respiraba con tres animaciones infinitas
+     (flotación 3D, halo con blur de 16px y brillo que barre). Ninguna se
+     percibe a ese tamaño, pero las tres mantienen el compositor ocupado
+     durante todo el scroll. Quedan quietas: la tarjeta conserva su
+     inclinación y sus degradados, que es lo que define el diseño. */
+  @media (max-width: 640px) {
+    .cred-stage,
+    .cred-halo,
+    .cred-sheen,
+    .cred-live i,
+    .cred-ring,
+    .seal-ring,
+    .chip {
+      animation: none;
+    }
+
+    .cred-stage {
+      will-change: auto;
+    }
+
+    .cred-halo {
+      filter: none;
+    }
+
+    .chip {
+      opacity: 1;
+    }
+
+    /* el pie es casi opaco: sin vidrio no hay nada que trasluzca */
+    .cred-foot {
+      background: var(--card);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
   @media (max-width: 520px) {
     .hero {
       padding-bottom: 140px;

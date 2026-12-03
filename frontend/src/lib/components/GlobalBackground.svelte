@@ -48,6 +48,27 @@
     will-change: transform, opacity;
   }
 
+  /* En un teléfono los dos halos son capas de 500px desenfocadas a 90px
+     sobre un fondo fijo: cada una cuesta una composición completa por
+     frame, y el scroll ya va justo. A ese tamaño el halo se sustituye por
+     el mismo degradado SIN desenfoque (el radial-gradient ya es suave de
+     por sí) y se suelta la promoción de capa. Visualmente es idéntico;
+     el coste por frame, mucho menor. */
+  @media (max-width: 640px) {
+    .gb-blob {
+      filter: none;
+      will-change: auto;
+      /* el degradado se come el borde duro que el blur ocultaba */
+      opacity: 0.85;
+    }
+
+    .gb-grain {
+      /* el grano multiplicado sobre toda la pantalla también compone cada
+         frame; en móvil se atenúa en vez de eliminarse (sigue la textura) */
+      opacity: 0.38;
+    }
+  }
+
   .gb-vio {
     width: 62vmax;
     height: 62vmax;

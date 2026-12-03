@@ -136,6 +136,7 @@ export function createAtmosphere(mobile: boolean) {
      reciente o tiempo de flotación pendiente) y se apaga en reposo. */
   let frame = 0
   let last = 0
+  let lastRender = 0
   let idleUntil = 0
   let running = false
   let disposed = false
@@ -158,6 +159,12 @@ export function createAtmosphere(mobile: boolean) {
       running = false
       last = 0
     }
+
+    /* En un teléfono el polvo se dibuja como mucho a ~30 fps: a tamaño de
+       mota de 2px el ojo no distingue 60, y el fragment shader deja de
+       competir con el compositor del scroll en cada frame. */
+    if (isMobile && now - lastRender < 30) return
+    lastRender = now
     renderer.render(scene, camera)
   }
 

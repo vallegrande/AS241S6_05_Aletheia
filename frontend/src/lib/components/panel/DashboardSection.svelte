@@ -1475,7 +1475,10 @@
 
     .db-ident {
       flex-wrap: wrap;
-      padding: 12px 14px 15px;
+      /* el pie de la tarjeta lleva la cinta de estado a 9px del borde: sin
+         este aire extra, en móvil los botones (que pasan a fila propia)
+         quedaban pegados a la cinta y esta parecía una raya suelta */
+      padding: 12px 14px 30px;
     }
 
     .db-ident-actions {

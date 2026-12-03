@@ -70,7 +70,7 @@
     </header>
 
     <div class="desk-body">
-      <div class="desk-lede" data-reveal use:inview={{ variant: 'left', delay: 80 }}>
+      <div class="desk-lede" use:inview={{ variant: 'left', delay: 80 }}>
         <p>
           Cada logro vive en una plataforma distinta, con reglas que no controlas. Reunir enlaces,
           capturas y certificados para demostrar lo que ya hiciste es trabajo extra que nadie ve.
@@ -140,7 +140,6 @@
       translate3d(calc(var(--desk) * 60px * (1 + var(--pi) * 0.35)), calc(var(--desk) * -30px), 0);
     opacity: calc(1 - var(--desk) * 0.55);
     transition: transform 0.1s linear;
-    will-change: transform, opacity;
   }
 
   .paper :global(svg) {
@@ -159,11 +158,16 @@
     overflow: visible;
   }
 
+  /* El SVG usa preserveAspectRatio="none" para seguir la caja de la escena,
+     así que el trazo se escalaba distinto en X y en Y: los guiones salían
+     4x más largos en vertical que en horizontal. `non-scaling-stroke` deja
+     grosor y guiones uniformes y permite expresarlos ya en píxeles. */
   .flow-lines path {
     fill: none;
     stroke: var(--vio-400);
-    stroke-width: 0.22;
-    stroke-dasharray: 1.4 2;
+    stroke-width: 1.3;
+    stroke-dasharray: 4 6;
+    vector-effect: non-scaling-stroke;
     opacity: calc(0.35 + var(--desk) * 0.4);
   }
 
@@ -344,6 +348,9 @@
 
     .desk-bot img {
       width: clamp(120px, 30vw, 160px);
+      /* el vaivén infinito del robot mantiene el compositor trabajando
+         durante todo el scroll; a este tamaño no se percibe */
+      animation: none;
     }
 
     .desk-bot-glow {
@@ -365,6 +372,15 @@
     .paper {
       font-size: 0.62rem;
       padding: 0.4rem 0.7rem;
+    }
+  }
+
+  /* En el teléfono la escena es una sola columna a ancho completo: no queda
+     zona libre y los papeles caían encima del titular y del párrafo. Son
+     decoración (aria-hidden), así que se retiran junto con sus líneas. */
+  @media (max-width: 640px) {
+    .desk-papers {
+      display: none;
     }
   }
 

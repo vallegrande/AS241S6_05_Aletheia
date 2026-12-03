@@ -930,5 +930,98 @@
     .pf-row {
       grid-template-columns: 1fr;
     }
+
+    /* En móvil el perfil es una pantalla: el botón de guardar queda siempre
+       visible al pie, mientras los campos se desplazan. */
+    .pf-actions {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      margin: 4px -16px 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(23, 19, 31, 0.1);
+      background: var(--card, #fffdf8);
+      box-shadow: 0 -12px 24px -18px rgba(23, 19, 31, 0.35);
+    }
+
+    .pf-actions :global(.m-btn) {
+      width: 100%;
+      height: 46px;
+    }
+
+    /* el avatar y sus datos en una fila más compacta */
+    .pf-top {
+      gap: 13px;
+    }
+
+    .pf-avatar {
+      width: 58px;
+      height: 58px;
+    }
+
+    .pf-card {
+      padding: 14px;
+    }
+
+    /* en una pantalla estrecha el par input + "Conectar" no cabe en una
+       sola línea: el campo toma el ancho y el botón va debajo */
+    .pf-gh-row {
+      flex-wrap: wrap;
+    }
+
+    .pf-gh-row input,
+    .pf-gh-value {
+      flex: 1 1 100%;
+    }
+
+    .pf-gh-row .pf-connect {
+      flex: 1 1 100%;
+      min-height: 44px;
+    }
+
+    /* fila ya conectada: el valor y el botón de desconectar comparten
+       línea; el botón es un cuadrado de 44px, no una barra */
+    .pf-gh-row:has(.pf-disconnect) {
+      flex-wrap: nowrap;
+    }
+
+    .pf-gh-row:has(.pf-disconnect) :is(.pf-gh-value, .pf-li-ok) {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .pf-gh-row .pf-connect.pf-disconnect {
+      flex: 0 0 44px;
+      width: 44px;
+      min-width: 44px;
+    }
+
+    /* el botón de foto es una acción táctil, no un enlace diminuto */
+    .pf-photo-btn {
+      height: 40px;
+      padding: 0 14px;
+      font-size: 0.8rem;
+    }
+
+    /* "Mis repositorios" y el usuario comparten fila: el botón no se parte
+       en dos líneas y el usuario recorta con puntos suspensivos */
+    .pf-repo-bar {
+      gap: 8px;
+    }
+
+    .pf-repo-toggle {
+      flex: none;
+      min-height: 40px;
+      padding: 0 10px;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .pf-gh-as {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
 </style>

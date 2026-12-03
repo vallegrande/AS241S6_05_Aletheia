@@ -8,10 +8,15 @@
  * layout. En reduced-motion queda el trazo completo y estático: la guía
  * sigue existiendo, solo deja de animarse.
  */
-import { gsap, ScrollTrigger } from './scene'
+import { ScrollTrigger } from './scene'
+import { ATLAS } from './config'
 
 export function initThreads(root: HTMLElement): () => void {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  // En táctil el scroll es nativo: el trazo sigue al dedo sin retardo (mismo
+  // criterio que el parallax). El muelle de 0.4s solo tiene sentido con
+  // Lenis, y ahí sí suaviza el dibujo.
+  const desktop = matchMedia(ATLAS.desktopQuery).matches
   const triggers: ScrollTrigger[] = []
 
   root.querySelectorAll<HTMLElement>('.scene[data-thread]').forEach((scene) => {
@@ -33,8 +38,10 @@ export function initThreads(root: HTMLElement): () => void {
         trigger: scene,
         start: 'top 80%',
         end: 'bottom 55%',
-        scrub: 0.4,
-        invalidateOnRefresh: true,
+        scrub: desktop ? 0.4 : true,
+        // El progreso se lee del stylesheet y el SVG mide 1000px de viewBox:
+        // recalcular longitudes en cada refresh es lo caro y no cambia.
+        invalidateOnRefresh: false,
         onUpdate: (self) => {
           // Dibuja al bajar, borra al subir: el hilo "viaja" contigo.
           const p = self.progress
@@ -45,7 +52,6 @@ export function initThreads(root: HTMLElement): () => void {
     )
   })
 
-  const refresh = () => ScrollTrigger.refresh()
   return () => {
     triggers.forEach((t) => t.kill())
     triggers.length = 0

@@ -62,6 +62,19 @@
   transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* En un teléfono, dos barras fijas con `backdrop-filter` (la cabecera del
+   panel y el rail) obligan a desenfocar todo el contenido que pasa por
+   debajo en cada frame. Es el gasto más caro del scroll en el panel. Sin
+   vidrio el fondo debe ser opaco (si no, trasluce el texto de debajo):
+   se pinta el mismo papel, sólido, una sola vez. */
+@media (max-width: 900px) {
+  .dapp-header {
+    background: #fcfafd;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 .dapp-header-left {
   display: flex;
   align-items: center;

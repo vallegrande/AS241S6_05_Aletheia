@@ -298,6 +298,15 @@
     }
   }
 
+  @media (max-width: 640px) {
+    /* El bot del CTA era otra animación infinita de transform sobre una
+       capa promovida: mismo criterio que la credencial del hero, queda
+       quieto con su inclinación. */
+    .cta-bot {
+      animation: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .cta-bot {
       animation: none;

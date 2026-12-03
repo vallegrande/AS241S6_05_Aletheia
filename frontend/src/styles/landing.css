@@ -198,8 +198,12 @@
   transition:
     opacity 0.75s var(--ease),
     transform 0.75s var(--ease);
-  will-change: opacity, transform;
 }
+
+/* Nada de `will-change` aquí a propósito. La transición solo toca opacity y
+   transform, que el navegador ya compone en su propia capa mientras dura; y
+   `will-change` fijo dejaba promovidas 16 capas enormes (una de 1273px)
+   desde la carga, gastando memoria de GPU todo el recorrido para nada. */
 
 .iv.iv-left {
   transform: translateX(-36px);
