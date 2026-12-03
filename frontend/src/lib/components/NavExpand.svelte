@@ -307,9 +307,9 @@
         aria-expanded={mobileOpen}
       >
         <span class="hamburger-bars" class:open={mobileOpen}>
-          <span class="bar bar-a"></span>
-          <span class="bar bar-b"></span>
-          <span class="bar bar-c"></span>
+          <span class="bar-a"></span>
+          <span class="bar-b"></span>
+          <span class="bar-c"></span>
         </span>
       </button>
     </div>
@@ -611,6 +611,7 @@
     align-items: center;
     gap: 8px;
     justify-self: end;
+    grid-column: 3;
   }
 
   .google-btn {
@@ -744,6 +745,9 @@
     place-items: center;
     width: 38px;
     height: 38px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     border-radius: 999px;
     color: var(--bar-ink, #17131f);
     cursor: pointer;
@@ -798,6 +802,11 @@
     right: 16px;
     margin-inline: auto;
     max-width: 28rem;
+    /* en pantallas bajas (móvil apaisado) el menú nunca debe salirse del
+       viewport: se acota a la altura disponible y se desplaza dentro */
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border-radius: 18px;
     border: 1px solid rgba(23, 19, 31, 0.12);
     background: rgba(255, 253, 248, 0.98);
@@ -950,13 +959,19 @@
 
   .overlay-link {
     display: block;
+    width: 100%;
     min-height: 40px;
     padding: 10px 12px;
+    border: 0;
+    background: transparent;
     border-radius: 12px;
+    font-family: inherit;
     font-weight: 500;
     font-size: 0.92rem;
+    text-align: left;
     color: var(--ink, #17131f);
     text-decoration: none;
+    cursor: pointer;
   }
 
   .overlay-link:hover {
@@ -1022,6 +1037,13 @@
     .hamburger {
       width: 40px;
       height: 40px;
+    }
+  }
+
+  /* En pantallas muy angostas la marca no cabe junto al CTA: solo el sello */
+  @media (max-width: 359.98px) {
+    .brand-name {
+      display: none;
     }
   }
 

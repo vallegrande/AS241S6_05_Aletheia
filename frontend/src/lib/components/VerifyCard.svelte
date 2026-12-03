@@ -360,4 +360,16 @@
     line-height: 1.5;
     color: var(--ink-3, #857e90);
   }
+
+  /* En pantallas muy angostas el campo queda demasiado corto al lado del
+     botón: se apila y cada uno ocupa el ancho completo. */
+  @media (max-width: 400px) {
+    .vc-row {
+      flex-direction: column;
+    }
+
+    .vc-btn {
+      width: 100%;
+    }
+  }
 </style>

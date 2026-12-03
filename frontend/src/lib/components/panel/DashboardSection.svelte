@@ -1425,6 +1425,27 @@
     }
   }
 
+  /* Sin el panel lateral (1180px) y con el rail aún visible, la tarjeta de
+     acciones queda estrecha: pasa a una sola columna cuando el hueco real
+     no da para dos, y la etiqueta se parte en vez de cortarse. */
+  @media (min-width: 781px) and (max-width: 1079.98px) {
+    .db-quick-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-auto-rows: 1fr;
+    }
+
+    .db-quick-btn {
+      align-items: flex-start;
+      padding: 10px 11px;
+    }
+
+    .db-quick-copy b {
+      overflow: visible;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+  }
+
   @media (max-width: 780px) {
     .db {
       height: auto;

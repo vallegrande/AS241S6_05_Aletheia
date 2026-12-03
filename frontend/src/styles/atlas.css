@@ -93,6 +93,12 @@ html[data-motion="off"] .thread-path { stroke-dasharray: none !important; stroke
   .lp.atlas .hero-copy { order: 0; }
   .lp.atlas .hero-visual { order: 1; margin-top: 16px; }
 }
+
+/* Por debajo de 360px el mínimo de 3rem ya no cabe: "Con evidencia." partía
+   en dos líneas y rompía el ritmo de tres versos del titular. */
+@media (max-width: 359.98px) {
+  .lp.atlas .hero-title { font-size: clamp(2.1rem, 11.2vw, 3rem); }
+}
 @media (min-width: 901px) { .lp.atlas .deck-stage { padding-bottom: 50px; } }
 
 .route-loading { margin: 15vh auto; padding: 24px; color: #17131f; background: #fffdf8; border-radius: 12px; }

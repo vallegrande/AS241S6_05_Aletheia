@@ -218,7 +218,10 @@
 
   .ht-line {
     display: block;
-    overflow: hidden;
+    /* recorta la entrada (line-up) sin cortar ascendentes/descendentes:
+       overflow-clip-margin amplía el área de recorte sin tocar el layout */
+    overflow: clip;
+    overflow-clip-margin: 0.18em;
     padding-bottom: 0.08em;
     margin-bottom: -0.08em;
   }
