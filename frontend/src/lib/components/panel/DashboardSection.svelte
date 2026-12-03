@@ -1425,12 +1425,13 @@
     }
   }
 
-  /* Sin el panel lateral (1180px) y con el rail aún visible, la tarjeta de
-     acciones queda estrecha: pasa a una sola columna cuando el hueco real
-     no da para dos, y la etiqueta se parte en vez de cortarse. */
-  @media (min-width: 781px) and (max-width: 1079.98px) {
+  /* Con el panel lateral oculto (1180px) y sin espacio para dos columnas de
+     acciones, la tarjeta queda estrecha: bajo ~400px de hueco pasa a una
+     columna, y la etiqueta se parte en dos líneas en vez de cortarse con
+     puntos suspensivos. Nunca más de dos columnas (el diseño es 2×2). */
+  @media (max-width: 1079.98px) {
     .db-quick-grid {
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: 1fr;
     }
 
@@ -1443,6 +1444,12 @@
       overflow: visible;
       white-space: normal;
       overflow-wrap: break-word;
+    }
+  }
+
+  @media (max-width: 399.98px) {
+    .db-quick-grid {
+      grid-template-columns: 1fr;
     }
   }
 
@@ -1479,7 +1486,6 @@
     .db-quick-grid {
       grid-auto-rows: minmax(62px, 1fr);
     }
-
     .db-panel {
       min-height: 220px;
     }
