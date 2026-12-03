@@ -11,13 +11,16 @@
     updateEvidence,
     deleteEvidence,
     downloadEvidenceFile,
+    getGithubRepoFile,
   } from '../../api/client'
   import { pushToast } from '../../stores/toast'
   import { OPEN_EVIDENCE_FORM, consumeEvidenceFormRequest } from '../../stores/panelBus'
+  import { base64ToFile, MAX_FILES, MAX_TOTAL } from '../../github/repo-files'
   import FormField from '../dapp/FormField.svelte'
   import StatusMessage from '../dapp/StatusMessage.svelte'
   import PanelModal from '../PanelModal.svelte'
   import SkeletonCard from './SkeletonCard.svelte'
+  import GithubRepoPicker from './GithubRepoPicker.svelte'
   import Icon from '../Icon.svelte'
   import { fly } from 'svelte/transition'
 
@@ -49,6 +52,16 @@
   let fFecha = $state('')
   let fFile = $state(null)
   let fFileInput = $state(null)
+
+  /* Origen GitHub: se elige un repo, se marcan archivos y se descargan al
+     guardar (guardar aquí y no al marcar evita decenas de descargas si el
+     usuario al final no crea la evidencia). Al elegir repo se prellenan
+     título, descripción y enlace: es la forma rápida de registrar un
+     proyecto real. */
+  let fOrigen = $state('manual') // 'manual' | 'github'
+  let fRepoPick = $state('')
+  let fRepoFiles = $state([]) // rutas marcadas, aún sin descargar
+  let loadingRepoFiles = $state(false)
 
   async function refresh() {
     error = ''
@@ -96,6 +109,9 @@
     fTags = ''
     fFecha = ''
     fFile = null
+    fOrigen = 'manual'
+    fRepoPick = ''
+    fRepoFiles = []
     if (fFileInput) fFileInput.value = ''
     editingId = null
   }
@@ -114,8 +130,22 @@
     fTags = (ev.tags || []).join(', ')
     fFecha = ev.fecha ? ev.fecha.slice(0, 10) : ''
     fFile = null
+    // Al editar no se reabre el vínculo con GitHub: los adjuntos actuales
+    // se conservan (el backend solo los sustituye si llegan archivos nuevos),
+    // y elegir repo ahora no debe pisar el contenido ya escrito.
+    fOrigen = 'manual'
+    fRepoPick = ''
+    fRepoFiles = []
     if (fFileInput) fFileInput.value = ''
     formOpen = true
+  }
+
+  /** Repo elegido: prellena lo que ya sabemos de él. */
+  function onRepoPicked(r) {
+    fTipo = 'proyecto'
+    fTitulo = r.name
+    fDescripcion = r.description || ''
+    fEnlace = r.html_url
   }
 
   function closeForm() {
@@ -132,6 +162,28 @@
       .map((t) => t.trim())
       .filter(Boolean)
     try {
+      // Archivos marcados en el repo: se descargan ahora, una sola vez.
+      let files = []
+      if (fOrigen === 'github' && fRepoFiles.length) {
+        if (fRepoFiles.length > MAX_FILES) {
+          error = `Un máximo de ${MAX_FILES} archivos por evidencia`
+          return
+        }
+        const [owner, repo] = fRepoPick.split('/')
+        loadingRepoFiles = true
+        for (let i = 0; i < fRepoFiles.length; i++) {
+          const path = fRepoFiles[i]
+          const data = await getGithubRepoFile(owner, repo, path)
+          files.push(base64ToFile(data.base64, data.name))
+        }
+        loadingRepoFiles = false
+        const total = files.reduce((a, f) => a + f.size, 0)
+        if (total > MAX_TOTAL) {
+          error = 'Los archivos marcados suman más de 40 MB. Marca menos.'
+          return
+        }
+      }
+
       const payload = {
         tipo: fTipo,
         titulo: fTitulo.trim(),
@@ -140,19 +192,25 @@
         tags,
         fecha: fFecha || null,
         file: fFile,
+        files,
       }
       if (editingId) {
         await updateEvidence(editingId, payload)
         pushToast('success', 'Evidencia actualizada', payload.titulo)
       } else {
         await createEvidence(payload)
-        pushToast('success', 'Evidencia creada', payload.titulo)
+        pushToast(
+          'success',
+          'Evidencia creada',
+          files.length ? `${payload.titulo} · ${files.length} archivo${files.length === 1 ? '' : 's'}` : payload.titulo,
+        )
       }
       closeForm()
       await refresh()
     } catch (err) {
       error = err.message || 'No se pudo guardar la evidencia'
     } finally {
+      loadingRepoFiles = false
       saving = false
     }
   }
@@ -372,6 +430,28 @@
     onClose={closeForm}
   >
     <form class="ev-form" onsubmit={onSubmit}>
+      {#if !editingId}
+        <div class="m-seg ev-origin" role="group" aria-label="Origen de la evidencia">
+          <button type="button" aria-pressed={fOrigen === 'manual'} onclick={() => (fOrigen = 'manual')}>
+            <Icon name="edit" size={13} />
+            Lo escribo yo
+          </button>
+          <button type="button" aria-pressed={fOrigen === 'github'} onclick={() => (fOrigen = 'github')}>
+            <Icon name="code" size={13} />
+            Desde GitHub
+          </button>
+        </div>
+      {/if}
+
+      {#if fOrigen === 'github' && !editingId}
+        <FormField
+          label="Repositorio"
+          help="Elige el proyecto que demuestra esta evidencia. Se rellenan título, descripción y enlace; marca los archivos que quieras adjuntar."
+        >
+          <GithubRepoPicker bind:repoPick={fRepoPick} bind:files={fRepoFiles} onRepo={onRepoPicked} />
+        </FormField>
+      {/if}
+
       <div class="ev-grid-form">
         <FormField label="Tipo" for="ev-tipo">
           <select id="ev-tipo" bind:value={fTipo}>
@@ -402,7 +482,13 @@
         </FormField>
       </div>
 
-      <FormField label="Archivo (opcional, máx. 10 MB)" for="ev-file" help="PDF, imagen o ZIP. Se guarda de forma privada en tu cuenta.">
+      <FormField
+        label={fOrigen === 'github' ? 'Archivo suelto (opcional)' : 'Archivo (opcional, máx. 10 MB)'}
+        for="ev-file"
+        help={fOrigen === 'github'
+          ? 'Además de los archivos del repositorio, puedes adjuntar uno de tu equipo.'
+          : 'PDF, imagen o ZIP. Se guarda de forma privada en tu cuenta.'}
+      >
         <span class="ev-file-wrap">
           <input id="ev-file" type="file" bind:this={fFileInput} onchange={onFileChange} accept=".pdf,.png,.jpg,.jpeg,.webp,.zip,.txt,.json" class="ev-file-input" />
           <label class="ev-file-label" for="ev-file">
@@ -419,7 +505,15 @@
       <div class="ev-form-actions">
         <button type="button" class="m-btn is-ghost" onclick={closeForm} disabled={saving}>Cancelar</button>
         <button type="submit" class="m-btn is-primary" disabled={saving}>
-          {saving ? 'Guardando…' : editingId ? 'Guardar cambios' : 'Crear evidencia'}
+          {#if loadingRepoFiles}
+            Trayendo archivos…
+          {:else if saving}
+            Guardando…
+          {:else if editingId}
+            Guardar cambios
+          {:else}
+            Crear evidencia
+          {/if}
         </button>
       </div>
     </form>
@@ -606,6 +700,12 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
+  }
+
+  /* origen: el control segmentado del panel, pegado al ancho del formulario */
+  .ev-origin {
+    align-self: flex-start;
+    max-width: 100%;
   }
 
   /* El input de archivo nativo cambia de aspecto en cada navegador y en
