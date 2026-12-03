@@ -11,7 +11,7 @@
 | Transacción | `register(bytes32 hash)` — firmada por el usuario con la wallet Pali |
 | Dato registrado | Huella **SHA-256** de la evidencia (nunca datos personales ni archivos) |
 | Estado de la evidencia | `pending → hashed → onchain`, con `tx_hash` y fecha de certificación |
-| Verificación | Pública en `#/verificar?hash=…`, sin cuenta y desde el QR del certificado |
+| Verificación | Pública en la sección `#verificar` de la landing (con `?hash=…` verifica al entrar), sin cuenta y desde el QR del certificado |
 
 El mismo patrón (huella off-chain + prueba on-chain) es el que permitiría extender la DApp a las demás propuestas del enunciado: **remesas, agricultura, donaciones, voto digital, créditos, tiendas online**, etc.
 

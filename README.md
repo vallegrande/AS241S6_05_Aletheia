@@ -1,6 +1,6 @@
 # Aletheia
 
-**Plataforma de identidad profesional descentralizada** (Fase 1 MVP). Los profesionales construyen un perfil portable con evidencias (proyectos, certificaciones, logros), generan huellas criptográficas SHA-256 y pueden certificarlas on-chain en **Polygon Amoy**. Cualquiera puede verificar una huella desde `#/verificar` sin crear cuenta.
+**Plataforma de identidad profesional descentralizada** (Fase 1 MVP). Los profesionales construyen un perfil portable con evidencias (proyectos, certificaciones, logros), generan huellas criptográficas SHA-256 y pueden certificarlas on-chain en **Polygon Amoy**. Cualquiera puede verificar una huella desde la sección pública de la landing (`#verificar`) sin crear cuenta.
 
 ---
 
@@ -8,9 +8,9 @@
 
 | Capa | Tecnología |
 |---|---|
-| Frontend | Svelte 5 + Vite 7 |
+| Frontend | Svelte 5 + Vite 7 (`frontend/`) |
 | Auth | Firebase Auth (solo Google) |
-| API | Node.js + Express (`server/`) |
+| API | Node.js + Express (`backend/`) |
 | Datos y archivos | PostgreSQL 16 en Docker (`bytea`, máx. 10 MB por archivo) |
 | Blockchain | Contrato `ProofRegistry.sol` (SHA-256 → bytes32) en Polygon Amoy |
 
@@ -23,11 +23,12 @@
 docker compose up -d --build
 
 # 2) Frontend
+cd frontend
 npm install
 npm run dev        # → http://localhost:5173  (proxy /api → :3001)
 ```
 
-Otros comandos:
+Otros comandos (desde `frontend/`):
 
 ```bash
 npm run build      # build de producción (dist/)
@@ -37,7 +38,7 @@ docker compose down             # para la API y la BD
 docker compose down -v          # además borra los datos
 ```
 
-### Variables de entorno (`.env` en la raíz)
+### Variables de entorno (`.env` en `frontend/`)
 
 ```
 VITE_FIREBASE_API_KEY=…
@@ -60,7 +61,7 @@ El `.env` **nunca** se sube al repositorio (`.gitignore`).
 2. **Perfil:** nombre, título, bio y enlaces (GitHub, LinkedIn, portafolio) → API → Postgres.
 3. **Evidencias:** CRUD con tipo (proyecto / certificación / logro / portafolio), tags, fecha, enlace y archivo opcional.
 4. **Certificados:** SHA-256 (WebCrypto) de la evidencia → huella guardada → *opcional* registro on-chain en Amoy con Pali Wallet.
-5. **Verificación pública:** `#/verificar` — pegar la huella y ver el estado del registro (sin sesión).
+5. **Verificación pública:** `#verificar` (sección de la landing) — pegar la huella y ver el estado del registro (sin sesión).
 
 **Privacidad:** los archivos y metadatos viven fuera de la cadena (Postgres); en blockchain solo va `bytes32` (la huella). Una huella certifica *integridad del registro*, no la veracidad del contenido original.
 
@@ -72,16 +73,17 @@ El `.env` **nunca** se sube al repositorio (`.gitignore`).
 ├── docker-compose.yml          # postgres:16 + api
 ├── contracts/ProofRegistry.sol # registro mínimo de huellas (Remix)
 ├── docs/REMIX.md               # guía de despliegue en Amoy
-├── server/                     # API Express (auth token Firebase + CRUD)
+├── backend/                    # API Express (auth token Firebase + CRUD)
 │   ├── init/01_schema.sql
 │   └── src/{index,auth,db}.js + routes/
-└── src/
-    ├── App.svelte              # rutas: landing / #/panel / #/verificar
-    └── lib/
+└── frontend/
+    ├── index.html
+    ├── App.svelte              # rutas: landing / #/panel / #/configurar
+    └── src/lib/
         ├── api/client.ts       # cliente HTTP con ID token
         ├── crypto/hash.ts      # SHA-256 (WebCrypto)
         ├── components/panel/   # Perfil · Evidencias · Certificados
-        ├── components/VerifyPage.svelte
+        ├── components/VerifyCard.svelte  # verificación pública (sección #verificar)
         ├── stores/             # auth, wallet, network, toast
         └── web3/               # provider, redes, proof-registry
 ```

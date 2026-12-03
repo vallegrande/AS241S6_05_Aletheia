@@ -1,0 +1,98 @@
+/* ============================================================================
+   atlas.css — Capa del recorrido "Taller en profundidad"
+   ----------------------------------------------------------------------------
+   Antes vivía aquí un kill-switch (.lp.atlas * { animation: none !important })
+   que congelaba TODA la página: credencial, halos, marquesina, sellos, bots y
+   blobs del fondo. Causa #1 de la página "plana". Ahora:
+     · Los keyframes de la landing vuelven a vivir (credencial flotando, sheen,
+       sellos, bots con vaivén, marquesina, blobs derivando).
+     · Esta hoja solo orquesta el recorrido: scrollbar, skip-link, hilo,
+       costuras, HUD, fallbacks de reduced-motion y composición del hero.
+   ========================================================================== */
+
+/* ── Barra de scroll: tinta violeta sobre papel ── */
+html { scrollbar-width: thin; scrollbar-color: #8b5cf6 #f6f3ec; }
+::-webkit-scrollbar { display: block; width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #8b5cf6; border-radius: 10px; }
+::-webkit-scrollbar-track { background: #f6f3ec; }
+
+.lp.atlas { --ink-3: #665e76; }
+
+/* ── Skip-link y foco visible (accesibilidad del recorrido) ── */
+.skip-link { position: fixed; top: 12px; left: 16px; z-index: 2000; padding: 12px 20px; background: #17131f; color: white; transform: translateY(-180%); }
+.skip-link:focus { transform: none; color: white; }
+.lp.atlas :is(a, button, summary):focus-visible { outline: 3px solid #7c3aed; outline-offset: 5px; }
+
+/* Colores de botones sobre fondos especiales
+   (finale-title/author-name ya NO van en claro: la escena 06 "Acta de
+   autoría" y FinalCta son editoriales directos sobre papel) */
+.lp.atlas .lp-btn-solid { color: #fffdf8; }
+.lp.atlas .lp-btn-solid:hover { color: white; }
+.lp.atlas .lp-btn-paper { color: #17131f; }
+
+/* ── Canvas de atmósfera (polvo del taller) ──
+   Fijo detrás de todo; ni capas ni puntero. Sin WebGL, esta regla no existe. */
+.atmosphere-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ── Reveals GSAP: sin doble animación con el sistema .iv (landing.css) ──
+   Los nodos marcados con data-split / data-reveal se animan con GSAP y
+   limpiamos el reveal CSS si alguna vez coincidieran en el mismo nodo. */
+.lp.atlas [data-split], .lp.atlas [data-reveal] { transition: none; }
+
+/* ── Hero: composición del recorrido ── */
+.lp.atlas .hero-title { font-size: clamp(3.2rem, 5.3vw, 5.6rem); letter-spacing: -.065em; }
+.lp.atlas .hero-sub { max-width: 43ch; }
+.lp.atlas .hero-marquee { pointer-events: none; }
+.lp.atlas .hero-copy { z-index: 3; }
+.lp.atlas .hero-visual { z-index: 2; min-width: 0; clip-path: none; overflow: visible; }
+.lp.atlas .cred-card { z-index: 1; }
+.lp.atlas .hero :is(.hero-kicker, .hero-sub, .hero-cta, .hero-proof, .chip, .cred-stamp) { opacity: 1; }
+
+/* ── Escena 01: los papeles rotan por GSAP (data-r) — sin transición CSS que pelee ── */
+.lp.atlas .paper { transition: none; }
+
+/* ── Flotación + parallax: sin transiciones CSS que compitan con GSAP ── */
+.lp.atlas [data-depth], .lp.atlas [data-float] { transition: none; }
+
+/* ── Escena 05 (bento) y panels: sin restricciones heredadas ── */
+.lp.atlas .sw-panel { max-height: none; opacity: 1; padding-top: 12px; }
+.lp.atlas .switch { min-height: 128px; }
+.lp.atlas .reading { min-height: 350px; }
+.lp.atlas .card { filter: none; }
+.lp.atlas [hidden] { display: none !important; }
+
+/* ── Reduced motion: alternativa estática elegante ──
+   El contenido completo visible, el hilo dibujado de una pieza y sin
+   canvas WebGL. GSAP/Lenis ni se registran (atlas.ts comprueba la query);
+   esto cubre el CSS puro que quede vivo. */
+@media (prefers-reduced-motion: reduce) {
+  .lp.atlas *, .lp.atlas *::before, .lp.atlas *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* El hilo queda dibujado completo: la guía sigue existiendo, quieta. */
+  .thread-path { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+  .thread-svg { opacity: 1 !important; }
+  .atmosphere-canvas { display: none; }
+}
+
+/* Pausa manual (botón del HUD): html[data-motion="off"] congela igualmente. */
+html[data-motion="off"] .lp *, html[data-motion="off"] .lp *::before,
+html[data-motion="off"] .lp *::after { animation: none !important; transition: none !important; }
+html[data-motion="off"] .atmosphere-canvas { display: none; }
+html[data-motion="off"] .thread-path { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+
+/* ── Móvil / táctil: composición sin parallax agresivo ── */
+@media (max-width: 900px) {
+  .lp.atlas .hero-title { font-size: clamp(3rem, 10vw, 5.5rem); }
+  .lp.atlas .reading { min-height: 370px; }
+  .lp.atlas .hero { overflow: clip; }
+  .lp.atlas .desk-papers { opacity: .2; }
+  .lp.atlas .deck { height: auto; min-height: 230px; }
+  .lp.atlas .card:not(.is-active) { display: none; }
+  .lp.atlas .hero-copy { order: 0; }
+  .lp.atlas .hero-visual { order: 1; margin-top: 16px; }
+}
+@media (min-width: 901px) { .lp.atlas .deck-stage { padding-bottom: 50px; } }
+
+.route-loading { margin: 15vh auto; padding: 24px; color: #17131f; background: #fffdf8; border-radius: 12px; }

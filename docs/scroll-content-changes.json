@@ -1,0 +1,180 @@
+{
+  "ObjectiveProtocol": [
+    [
+      "Procesar proyectos, commits y certificaciones para estructurar información fidedigna sobre habilidades técnicas.",
+      "Visión: proponer un perfil a partir de evidencias, con revisión y corrección por parte del usuario."
+    ],
+    [
+      "Registrar la evidencia seleccionada mediante huellas criptográficas inmutables y permanentes.",
+      "Registrar la huella de una evidencia en Polygon Amoy, una red de prueba. Permite comparar integridad."
+    ],
+    [
+      "Que el usuario decida en todo momento qué atributos comparte, con quién y bajo qué condiciones.",
+      "Que el usuario revise su perfil y elija qué evidencias desea certificar."
+    ],
+    [
+      "Reducir la fricción y el costo de verificación entre profesionales y empresas que buscan talento auditado.",
+      "Acercar la evidencia a la contratación. Es un objetivo del proyecto, no una garantía de empleo."
+    ],
+    [
+      "La IA lee, tú corriges.",
+      "IA con revisión humana: visión del proyecto."
+    ],
+    [
+      "La huella no cambia jamás.",
+      "Compara huellas para detectar cambios."
+    ],
+    [
+      "Verificar toma segundos.",
+      "Consulta el registro sin crear cuenta."
+    ]
+  ],
+  "EvidenceBenefits": [
+    [
+      "Tu historial profesional viaja contigo entre plataformas y empresas, sin quedar encerrado en ningún silo ni proveedor privado.",
+      "Reúne proyectos, certificaciones y logros para mantener una referencia de tu trayectoria profesional."
+    ],
+    [
+      "Independiente de plataformas",
+      "Evidencia en un mismo lugar"
+    ],
+    [
+      "Prueba matemática, no promesa",
+      "Una huella que puedes comparar"
+    ],
+    [
+      "Cada logro, proyecto y certificación puede auditarse de forma criptográfica e independiente en cualquier momento.",
+      "Una huella permite comprobar si un contenido coincide con el registro. No demuestra por sí sola su autoría ni la veracidad de un logro."
+    ],
+    [
+      "Auditable sin intermediarios",
+      "Integridad del registro"
+    ],
+    [
+      "Cero fricción ni burocracia",
+      "Un proceso, paso a paso"
+    ],
+    [
+      "La IA analiza y estructura tu evidencia técnica dispersa: tú dejas de rellenar formularios interminables.",
+      "Añade una evidencia, revisa sus datos y genera su huella. El análisis automático con IA pertenece a la visión del proyecto."
+    ],
+    [
+      "Automatización inteligente",
+      "Revisión antes de certificar"
+    ],
+    [
+      "Control absoluto del usuario",
+      "Tú eliges qué certificar"
+    ],
+    [
+      "Tú decides con precisión qué credenciales revelas, con quién las compartes y bajo qué términos o vigencia.",
+      "Selecciona las evidencias que deseas registrar. Los archivos permanecen fuera de la cadena."
+    ],
+    [
+      "Las empresas acceden a evidencia estructurada y certificada en cadena, erradicando el fraude y los currículums inflados.",
+      "Cualquier persona puede consultar el estado de una huella. La confianza también depende del origen y la calidad de la evidencia."
+    ],
+    [
+      "Cero currículums falsos",
+      "Verificación con contexto"
+    ],
+    [
+      "Cada commit, certificación y contribución suma valor acumulativo: tu reputación se convierte en un activo inmutable.",
+      "Añade nuevos proyectos y certificaciones a medida que avanzas. Tu perfil puede actualizarse; cada huella identifica un contenido concreto."
+    ],
+    [
+      "Historial inmutable continuo",
+      "Una trayectoria que se actualiza"
+    ]
+  ],
+  "SystemOrbit": [
+    [
+      "Repositorios, commits, certificaciones y fuentes profesionales dispersas en un único canal seguro.",
+      "Añade enlaces, archivos y detalles de tus proyectos y certificaciones."
+    ],
+    [
+      "OAuth + Webhooks",
+      "Disponible · carga manual"
+    ],
+    [
+      "Cataloga el código real y las contribuciones para derivar un mapa de competencias sin sesgos.",
+      "Visión: estructurar habilidades a partir de evidencia, siempre con revisión humana."
+    ],
+    [
+      "Taxonomía LLM",
+      "Visión del proyecto"
+    ],
+    [
+      "Huellas SHA-256 que acreditan la autoría de proyectos y logros sin intermediarios.",
+      "Genera una huella y registra su integridad en Polygon Amoy cuando la certificación está configurada."
+    ],
+    [
+      "SHA-256 → bytes32",
+      "Disponible · red de prueba"
+    ],
+    [
+      "Un pasaporte profesional que pertenece a su dueño, no a una plataforma privada.",
+      "Construye y revisa un perfil con tus proyectos, certificaciones y logros."
+    ],
+    [
+      "Auto-custodia",
+      "Disponible · perfil editable"
+    ],
+    [
+      "Verificación instantánea",
+      "Verificación pública"
+    ],
+    [
+      "Cualquiera puede auditar la legitimidad matemática de cada credencial en segundos.",
+      "Consulta una huella sin crear cuenta. La veracidad del contenido requiere contexto."
+    ],
+    [
+      "Tú decides qué métricas revelas, con quién las compartes y durante cuánto tiempo.",
+      "Los archivos quedan fuera de la cadena. Los permisos granulares de compartición son parte de la visión."
+    ],
+    [
+      "Divulgación selectiva",
+      "Actual · archivos fuera de cadena"
+    ],
+    [
+      "Custodia de credenciales y llaves públicas compatibles con redes EVM.",
+      "Conecta tu Pali Wallet para firmar operaciones compatibles con redes EVM."
+    ],
+    [
+      "Organizaciones conectan con talento auditado por evidencia técnica, no autodeclaraciones.",
+      "Visión: conectar profesionales y organizaciones mediante evidencia que pueda revisarse."
+    ]
+  ],
+  "AuthorSignature": [
+    [
+      "FIRMADO CRIPTOGRÁFICAMENTE",
+      "AUTOR DEL PROYECTO"
+    ],
+    [
+      "<b>HASH DE FIRMA:</b>\n        0x8a92...f73e",
+      "<b>ALETHEIA</b>\n        Identidad profesional con evidencia"
+    ],
+    [
+      "        VERIFICADO",
+      "        EN DESARROLLO"
+    ],
+    [
+      "Desarrollo originado en Lima, Perú (Valle Grande, Cañete). Integración con firmas criptográficas W3C DID, verificación P2P de habilidades y pasaporte soberano no permisionado.",
+      "Proyecto desarrollado por Carlos Alejandro Caycho Casas, estudiante de Análisis de Sistemas en Valle Grande, Cañete, Lima, Perú."
+    ]
+  ],
+  "FinalCta": [
+    [
+      "Conecta una fuente, deja que la IA estructure tu perfil y comparte tu primera\n          credencial verificable.",
+      "Empieza por un proyecto del que estés orgulloso. Añade su evidencia,\n          revisa los datos y genera tu primera huella."
+    ],
+    [
+      "Crear mi identidad",
+      "Añadir mi primera evidencia"
+    ],
+    [
+      "No. Aletheia puede facilitar una billetera con una experiencia guiada. Solo la huella criptográfica de lo que certifica viaja a la cadena: tus archivos y datos quedan fuera de ella.",
+      "Puedes empezar por tu perfil y tus evidencias. Para registrar una huella en la red de prueba necesitarás una billetera compatible. Los archivos quedan fuera de la cadena."
+    ]
+  ]
+}

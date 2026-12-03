@@ -1,0 +1,8 @@
+# Solo se despliega el frontend (Vite). El backend vive en Render.
+frontend
+backend
+.env
+.env.*
+MIGRATION_NEON.md
+node_modules
+dist

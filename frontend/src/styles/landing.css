@@ -1,0 +1,242 @@
+/**
+ * estilos/landing.css — Sistema visual de la landing "Taller de la Verdad".
+ *
+ * Dirección opuesta al diseño anterior: PAPEL CÁLIDO + TINTA VIOLETA.
+ * La mascota robot (static/bots/) guía al visitante entre secciones.
+ * Todo vive bajo el wrapper `.lp` para no tocar el sistema visual oscuro
+ * del panel (#/panel). La verificación es una sección de esta misma
+ * landing (#verificar), no una página aparte.
+ */
+
+.lp {
+  /* ---- Papel ---- */
+  --paper: #f6f3ec;
+  --paper-2: #eee9dd;
+  --card: #fffdf8;
+
+  /* ---- Tinta ---- */
+  --ink: #17131f;
+  --ink-2: #4a4358;
+  --ink-3: #857d96;
+  --line: rgba(23, 19, 31, 0.12);
+  --line-strong: rgba(23, 19, 31, 0.22);
+
+  /* ---- Violeta de marca ---- */
+  --vio-700: #5b21b6;
+  --vio-600: #7c3aed;
+  --vio-500: #8b5cf6;
+  --vio-400: #a78bfa;
+  --vio-300: #c4b5fd;
+  --vio-200: #ddd1fa;
+  --vio-100: #ece5fb;
+  --vio-50: #f4f0fd;
+
+  /* ---- Acento cálido (sellos / refuerzos) ---- */
+  --amber: #f59e0b;
+  --amber-deep: #b45309;
+  --amber-soft: #fdeecd;
+
+  --ok: #0f9d6c;
+
+  /* ---- Geometría ---- */
+  --r-lg: 26px;
+  --r-md: 16px;
+  --r-sm: 10px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 10px 30px -14px rgba(23, 19, 31, 0.18);
+  --shadow-pop: 0 24px 60px -24px rgba(23, 19, 31, 0.28);
+  --shadow-card: 0 1px 2px rgba(23, 19, 31, 0.05), 0 12px 32px -18px rgba(23, 19, 31, 0.16);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* ============ Overrides de base.css dentro de la landing ============ */
+.lp h1,
+.lp h2,
+.lp h3,
+.lp h4 {
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+
+.lp a {
+  color: var(--vio-600);
+}
+
+.lp a:hover {
+  color: var(--vio-700);
+  text-decoration-color: rgba(124, 58, 237, 0.4);
+}
+
+.lp ::selection {
+  background: rgba(124, 58, 237, 0.22);
+  color: var(--ink);
+}
+
+/* ============ Layout compartido ============ */
+.lp-container {
+  width: min(1180px, 100% - clamp(32px, 7vw, 96px));
+  margin-inline: auto;
+}
+
+.lp-section {
+  position: relative;
+  padding-block: clamp(84px, 12vh, 150px);
+}
+
+/* ============ Kicker (etiqueta de sección) ============ */
+.lp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--vio-600);
+}
+
+.lp-kicker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--vio-600);
+  box-shadow: 0 0 0 4px var(--vio-100);
+}
+
+/* ============ Botones de la landing ============ */
+.lp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 52px;
+  padding: 0 clamp(20px, 2.4vw, 30px);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    box-shadow 0.3s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.lp-btn:active {
+  transform: scale(0.97);
+}
+
+.lp-btn:focus-visible {
+  outline: 2px solid var(--vio-600);
+  outline-offset: 3px;
+}
+
+/* Sólido: tinta sobre papel (primario) */
+.lp-btn-solid {
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-soft);
+}
+
+.lp-btn-solid:hover {
+  background: var(--vio-700);
+  border-color: var(--vio-700);
+  color: #fff;
+  box-shadow: 0 16px 40px -16px rgba(91, 33, 182, 0.55);
+  transform: translateY(-2px);
+}
+
+/* Lineal: tinta con borde */
+.lp-btn-line {
+  background: transparent;
+  border: 1.5px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.lp-btn-line:hover {
+  border-color: var(--vio-600);
+  color: var(--vio-700);
+  background: var(--vio-50);
+  transform: translateY(-2px);
+}
+
+/* ============ Chip (etiquetas de datos) ============ */
+.lp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  box-shadow: 0 1px 0 rgba(23, 19, 31, 0.04);
+}
+
+/* ============ Reveal on-scroll (acción use:inview) ============ */
+.iv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s var(--ease),
+    transform 0.75s var(--ease);
+  will-change: opacity, transform;
+}
+
+.iv.iv-left {
+  transform: translateX(-36px);
+}
+
+.iv.iv-right {
+  transform: translateX(36px);
+}
+
+.iv.iv-scale {
+  transform: translateY(14px) scale(0.95);
+}
+
+.iv.iv-blur {
+  transform: translateY(14px);
+  filter: blur(8px);
+}
+
+.iv.in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* ============ Reduced motion: todo visible y quieto ============ */
+@media (prefers-reduced-motion: reduce) {
+  .iv {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* ============ Responsive global de la landing ============ */
+@media (max-width: 640px) {
+  .lp-section {
+    padding-block: clamp(64px, 10vh, 96px);
+  }
+}

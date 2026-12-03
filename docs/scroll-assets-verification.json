@@ -1,0 +1,66 @@
+[
+  {
+    "file": "static/aletheia-logo.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/hero-robot-planted.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/hero-robot.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/ilustraciones.jpg",
+    "unchanged": true
+  },
+  {
+    "file": "static/perfil.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-cheer.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-fly.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-heart.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-open.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-point-down.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-point-side.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-point-up.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-tablet.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-think.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-thumb.png",
+    "unchanged": true
+  },
+  {
+    "file": "static/bots/bot-wave.png",
+    "unchanged": true
+  }
+]

@@ -10,7 +10,7 @@ services:
       - "5432:5432"
     volumes:
       - aletheia-pgdata:/var/lib/postgresql/data
-      - ./server/init:/docker-entrypoint-initdb.d:ro
+      - ./backend/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U aletheia"]
       interval: 5s
@@ -18,7 +18,7 @@ services:
       retries: 10
 
   api:
-    build: ./server
+    build: ./backend
     container_name: aletheia-api
     ports:
       - "3001:3001"

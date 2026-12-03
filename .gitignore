@@ -21,6 +21,16 @@ dist-ssr
 .env.*
 !.env.example
 
+# Notas de migración con credenciales de la base de datos
+MIGRATION_NEON.md
+
+# Fuentes 3D de Blender (pesadas; se versionan fuera de Git)
+frontend/assets/*.blend
+frontend/assets/*.blend1
+
+# Artefactos de las pruebas de navegador
+.playwright-cli
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -31,3 +41,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.vercel
